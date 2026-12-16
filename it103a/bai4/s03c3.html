@@ -1,37 +1,44 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ngày hội giọt hồng-đăng ký hiến máu</title>
 </head>
+
 <body>
     <h1>đăng ký hiến máu ngày hội giọt hồng</h1>
     <P>đoàn khoa gọi điện xác nhận giờ hiến cho từng bạn trước 1 ngày</P>
-    <form action="/dien thong tin" method="post">
+    <form action="/dien-thong-tin" method="post">
         <p>
-            <lable for="ho-ten">họ tên</lable>
-            <input type="text" name ="ho_ten" id="ho-ten">
+            <label for="ho-ten">họ tên</label>
+            <input type="text" name="ho_ten" id="ho-ten" required>
+            
         </p>
         <p>
-            <lable for= "email">email</lable>
-            <input type="text" name="e_mail" id="email">
+            <label for="email">email</label>
+            <input type="email" name="email" id="email" required>
         </p>
         <p>
-            <lable for="so-dien-thoai">số điện thoại</lable>
-            <input type="tel" name="so_dien_thoai" id="so-dien-thoai">
+            <label for="so-dien-thoai">số điện thoại</label>
+            <input type="tel" name="so_dien_thoai" id="so-dien-thoai" required>
         </p>
         <p>
-            <lable for ="can-nang">cân nặng(kg)</lable>
-            <input type ="number" name ="can_nang" id="can-nang">
+            <label for="can-nang">cân nặng(kg)</label>
+            <input type="number" name="can_nang" id="can-nang"
+            min="1"
+            step="0.1"
+            required>
 
         </p>
         <p>
-            <lable for="ngay-hien">ngày muốn hiến</lable>
-            <input type = "datetime-local" name="ngay_hien" id="ngay-hien">
+            <label for="ngay-hien">ngày muốn hiến</label>
+            <input type="datetime-local" name="ngay_hien" id="ngay-hien" required>
         </p>
         <button type="submit">gửi đăng ký</button>
     </form>
 
 </body>
+
 </html>
