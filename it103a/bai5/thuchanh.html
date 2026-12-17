@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>đặt hàng ba lô mây trắng</title>
+</head>
+
+<body>
+    <p>Ba lô mây trắng</p>
+    <ol>
+        <li><a href="abc" target="_blank">sản phẩm</a></li>
+        <li><a href="bcd" target="_blank">đặt mua</a></li>
+        <li><a href="efd" target="_blank">lưu ý giao hàng</a></li>
+    </ol>
+
+    <h1>cổng đăng ký và đặt hàng trực tuyến</h1>
+    <p>tạo tài khoản và đặt ba lô trong 1 lần gửi.cửa hàng gọi điện và xác nhận đơn trong 1 ngày làm việc</p>
+    <h2>sản phẩm</h2>
+    <h3>ba lô mây trắng</h3>
+    <p>
+        ba lô dung tích 20 lít ,chống nước nhẹ ,có ngăn riêng cho máy tính xách tay 15,6 inch.
+        <br> giá bán : 320.000 đồng.
+    </p>
+    <h2>đăng ký và đặt mua</h2>
+    <form action="dien-thong-tin" method="post">
+        <p>điền thông tin rồi đặt mua</p>
+        <p>
+            <label for="name">họ tên</label>
+            <input type="text" id="name" name="name" placeholder="ví dụ : Lê Minh Thư" required>
+        </p>
+        <p>
+            <label for="email">email</label>
+            <input type="email" id="email" name="email" placeholder="ten@example.com" required>
+        </p>
+        <p>
+            <label for="password">mật khẩu</label>
+            <input type="password" id="password" name="pass_word" minlength="6" required>
+        </p>
+        <p>
+            <label for="tel">số điện thoại</label>
+            <input type="tel" id="tel" name="tel" placeholder="0912345678" required>
+
+        </p>
+        <p>
+            <label for="number">số lượng</label>
+            <input type="number" id="number" name="number" min="1" required>
+        </p>
+        <p>
+            phương thức thanh toán :
+            <label for="cash">trả tiền mặt ngay khi nhận hàng</label>
+            <input type="radio" name="pay" id="cash" value="tien-mat" required>
+            <label for="payment">chuyển khoản trước khi giao</label>
+            <input type="radio" name="pay" id="payment" value="chuyen-khoan" required>
+        </p>
+        <p>
+            dịch vụ kèm theo :
+            <label for="theu-ten-3lo">thêu tên ba lô(thêm 30.000 đồng)</label>
+            <input type="checkbox" name="check" id="theu-ten-3lo" required>
+            <label for="goi-qua">gói quà(10.000 đồng)</label>
+            <input type="checkbox" name="check" id="goi-qua" required>
+            <label for="tang-kem">kèm áo mưa trùm ba lo (25.000 đồng)</label>
+            <input type="checkbox" name="check" id="tang-kem" required>
+
+        </p>
+        <p>
+            <label for="tinh-thanh">tỉnh thành</label>
+            <select id="tinh-thanh" name="tinh_thanh" >
+                <option value="disabled selected">Hà Nội</option>
+                <option value="Hai-Phong">Hải Phòng</option>
+                <option value="Thanh-Hoa">Thanh Hóa</option>
+                <option value="Nam-Dinh">Nam Định</option>
+            </select>
+        </p>
+        <p>
+            <label for="ghi-chu">ghi chú giao hàng</label>
+            <input type="textarea" id="ghi-chu" name="ghi_chu">
+
+
+        </p>
+        <button type="submit">đặt mua</button>
+        <button type="reset">nhập lại</button>
+    </form>
+
+
+    <h2>lưu ý khi giao hàng</h2>
+    <ol>
+        <li>giao hàng trong giờ hành chính từ thứ 2 đến thứ 7</li>
+        <li>thêu tên cần thêm 2 ngày làm việc</li>
+        <li>đổi trả trong 7 ngày nếu ba lo còn nguyên nhãn</li>
+    </ol>
+    <p>ba lô mây trắng là cửa hàng hư cấu của bài thực hành</p>
+    <p>hỗ trợ đơn hàng từ 8 đến 17 giờ,từ thứ Hai đến thứ Bảy</p>
+</body>
+
+</html>
