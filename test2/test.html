@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ket_qua_mong_muon</title>
+</head>
+
+<body>
+    <img src="logo.png" alt="logo">
+    <h1>trung tâm đào tạo cntt</h1>
+    <p>trung tâm chuyên đào tạo,lập trình,quản trị hệ thống và an toàn thông tin</p>
+    <table>
+        <thead>
+            <h3>danh sách khóa học</h3>
+        </thead>
+        <tbody>
+            <tr>
+                <th>mã hóa</th>
+                <th>tên khóa học</th>
+                <th>thời lượng</th>
+            </tr>
+            <tr>
+                <td>HTML01</td>
+                <td>HTML và CSS cơ bản</td>
+                <td>40 giờ</td>
+            </tr>
+            <tr>
+                <td>JS01</td>
+                <td>Javar Script nâng cao</td>
+                <td>60 giờ</td>
+            </tr>
+            <tr>
+                <td>PY01</td>
+                <td>Python cho người mới</td>
+                <td>50 giờ</td>
+            </tr>
+        </tbody>
+    </table>
+    <a href="abc" target="_blank">xem thêm(mở tab mới)</a>
+
+    <form>
+        <h2>đăng ký học</h2>
+        <p>
+            <label for="ho-va-ten">họ và tên</label>
+            <input type="text" id="ho-va-ten" name="ho_va_ten" required>
+        </p>
+        <p>
+            <label for="email">email</label>
+            <input type="email" id="email" name="email" required>
+        </p>
+        <p>
+            <label for="khoa-hoc">khóa học</label>
+            <select id="khoa-hoc" name="khoa_hoc">
+                <option value="disabled selected">---Chọn khóa học----</option>
+                <option value="html">HTML01</option>
+                <option value="js">js01</option>
+                <option value="py">py01</option>
+            </select>
+
+
+        </p>
+    </form>
+    <button type="submit">đăng ký</button>
+
+
+
+
+</body>
+
+</html>
