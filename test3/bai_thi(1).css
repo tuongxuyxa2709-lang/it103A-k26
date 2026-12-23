@@ -1,0 +1,165 @@
+/* =====================================================================
+   BÀI THI CSS CƠ BẢN (ĐỀ 2) - THỜI GIAN: 30 PHÚT
+
+   Quy định:
+   - Chỉ viết CSS trong file này (bai_thi.css). KHÔNG sửa file bai_thi.html.
+   - Không dùng internet, không dùng CSS framework hay thư viện ngoài.
+   - Không dùng !important.
+
+   Thời gian gợi ý: mỗi phần khoảng 6 phút.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   PHẦN 1: BỘ CHỌN VÀ THUỘC TÍNH
+   --------------------------------------------------------------------- */
+
+/* CÂU 1:
+   a) Các đoạn văn (thẻ p có class "mota") nằm bên trong khối có class
+      "dich-vu" phải có màu chữ #444.
+   b) Mục li thứ hai trong danh sách có class "buoc" (class "buoc-item")
+      được tô nền màu #fdebd0. */
+   #mota p{
+      color:#444;
+   }
+   .buoc > :nth-child(2){
+      color:#fdebd0;
+   }
+
+   
+
+
+/* CÂU 2:
+   a) Các liên kết có thuộc tính target="_blank" phải có chữ màu tím #8e44ad.
+   b) Danh sách có class "nav-list" không hiển thị dấu đầu dòng, không có
+      khoảng cách thừa xung quanh (margin và padding đều bằng 0). */
+   a[target="_blank"]{
+   color: #c0392b;
+}
+
+.buoc{
+   list-style: none;
+}
+
+/* ---------------------------------------------------------------------
+   PHẦN 2: FONT CHỮ VÀ MÀU SẮC
+   --------------------------------------------------------------------- */
+
+/* CÂU 3: Tiêu đề h1 có class "brand":
+   - cỡ chữ 32px, độ đậm 700;
+   - màu nâu #6d4c41;
+   - font chữ ưu tiên "Times New Roman", nếu không có thì dùng font serif bất kỳ. */
+ .brand{
+   font-size: 32px;
+   font-weight: 700;
+   color:#6d4c41;
+   font-family: 'Times New Roman';
+
+ }
+
+/* CÂU 4:
+   a) Đoạn văn có class "tagline": cỡ chữ 16px, khoảng cách giữa các dòng
+      bằng 1,8 lần cỡ chữ, chữ nghiêng.
+   b) Đoạn văn có class "slogan": toàn bộ chữ viết HOA, chữ in đậm,
+      giãn chữ ra khoảng 3px giữa các ký tự. */
+.tagline{
+   font-size: 16px;
+   line-height: 1.8em;
+   font-style: italic;
+}
+.slogan{
+   text-transform: uppercase;
+   font-weight: bold;
+   letter-spacing: 3px;
+}
+
+/* ---------------------------------------------------------------------
+   PHẦN 3: ĐƠN VỊ ĐO
+   --------------------------------------------------------------------- */
+
+/* CÂU 5: Khối có class "banner-phu":
+   - chiều rộng bằng 80% chiều rộng của khối chứa nó;
+   - chiều cao 150px;
+   - khoảng đệm bên trong 1,5rem trên mọi phía;
+   - cỡ chữ 1,5rem;
+   - nền màu hồng nhạt #fadbd8. */
+.banner-phu{
+   width: 80%;
+   height: 150px;
+   padding: 1,5rem;
+   font-size: 1.5rem;
+   background-color: #fadbd8;
+
+}
+
+/* CÂU 6:
+   a) Khối có class "huy-hieu" có cỡ chữ 16px. Chữ số có class "so" nằm
+      trong khối đó phải có cỡ chữ gấp 3 lần cỡ chữ của khối "huy-hieu".
+   b) Khối có class "thanh-ngang": chiều rộng bằng 70% chiều rộng khung
+      nhìn (viewport), chiều cao bằng 8% chiều cao khung nhìn, nền màu
+      xanh #16a085. */
+.huy-hieu{
+   font-size: 16px;
+}
+.huy-hieu .so{
+   font-size: 3em;
+}
+
+.thanh-ngang{
+   width: 70vw;
+   height: 8vh;
+   background-color:#16a085 ;
+}
+
+/* ---------------------------------------------------------------------
+   PHẦN 4: MÔ HÌNH HỘP (BOX MODEL)
+   --------------------------------------------------------------------- */
+
+/* CÂU 7: Các khối có class "the":
+   - giữ box-sizing mặc định (content-box), chiều rộng NỘI DUNG đúng 200px;
+   - khoảng đệm bên trong 15px trên mọi phía;
+   - viền liền nét 1px màu xám #bdc3c7;
+   - cách đều trên dưới 10px, và tự căn giữa theo chiều ngang. */
+.the{
+   box-sizing: content-box;
+   width: 200px;
+   padding: 15px;
+   border:1px solid #bdc3c7;
+   margin : 10px auto;
+}
+
+/* CÂU 8:
+   a) Tiêu đề h4 nằm trong khối "the": không có khoảng cách phía trên,
+      cách đoạn văn bên dưới 4px.
+   b) Đoạn văn có class "mota": margin và padding đều bằng 0. */
+.the{
+   margin-top: 0px;
+   margin-bottom: 4px;
+}
+.mota{
+   margin :0px;
+   padding :0px;
+}
+
+/* ---------------------------------------------------------------------
+   PHẦN 5: ĐỊNH VỊ (POSITION)
+   --------------------------------------------------------------------- */
+
+/* CÂU 9:
+   a) Khối có class "khung" cao 80px, có viền nét đứt 1px màu #7f8c8d.
+      Khối này đóng vai trò là mốc để nhãn bên trong định vị theo.
+   b) Nhãn có class "nhan" nằm cách mép trên 6px và cách mép trái 6px
+      của khối "khung". Nền cam #f39c12, chữ trắng, đệm trong 2px theo
+      chiều dọc và 8px theo chiều ngang.
+   c) Đoạn văn có class "lech" bị dịch so với vị trí bình thường:
+      lên trên 10px và sang trái 15px. Vị trí gốc vẫn được giữ chỗ. */
+
+
+/* CÂU 10:
+   a) Thanh điều hướng có class "menu-main": luôn dính ở mép trên của màn
+      hình khi người dùng cuộn trang. Nền xanh đen #2c3e50, đệm trong 10px
+      theo chiều dọc và 20px theo chiều ngang.
+   b) Khung thông báo có class "thong-bao-noi": luôn nằm cố định ở góc trên
+      bên trái màn hình, cách mép trên 16px và mép trái 16px, không di
+      chuyển khi cuộn trang. Nền xanh lá #27ae60, chữ trắng, đệm trong
+      10px theo chiều dọc và 20px theo chiều ngang, bo góc 4px. */
