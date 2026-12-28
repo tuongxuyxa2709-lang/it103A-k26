@@ -1,38 +1,45 @@
 """Bài N3 - kiểm cấu trúc.  Chạy:  python kiem_tra.py   (kiểm starter/index.html và starter/css/style.css)
 Kiểm thư mục khác:  python kiem_tra.py duong/dan/index.html
+Script đọc mã như đã viết. Bố cục thật (số phần tử mỗi dòng, bề rộng, cuộn ngang) xem bằng chế độ thiết bị của trình duyệt.
 """
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "cong_cu"))
 try:
-    from kiem_css import BaiKiemCss, DanhSachPhong
+    from kiem_css import BaiKiemCss
 except ImportError:
     sys.exit("Không thấy cong_cu/kiem_css.py và cong_cu/kiem_html.py. Giữ nguyên thư mục cong_cu nằm cạnh thư mục bài tập.")
 
-# Các cách viết đều chấp nhận cho từng nhóm mục của lịch (chỉ chạm danh sách lịch thi đấu)
-CAP_1 = (".schedule > li", ".schedule li")
-CAP_2 = (".schedule ul", ".schedule li ul", ".schedule > li > ul", ".schedule ul li", ".schedule li li", ".schedule ul > li",
-         ".schedule > li > ul > li", ".schedule li ul li", ".schedule li > ul", ".schedule li > ul > li", "li li", "ul ul li", "ul ul",
-         "li ul", "li ul li", "ul li ul", "ul li li")
-
 k = BaiKiemCss(__file__, "N3")
-k.bo_khung(tieu_de="Ngày hội thể thao khu phố Cầu Tre")
+k.bo_khung(tieu_de="Vườn ươm Mầm Xanh")
 k.dong_the()
 k.long_nhau()
 k.khong_dung_s05()
-k.lien_ket_trong_trang()
-k.nhom("Tệp CSS")
-k.co_lop("schedule", "Danh sách lịch thi đấu giữ lớp schedule", the="ul", so=1)
 k.co_tep_css()
 k.lien_ket_css()
 k.khong_css_trong_trang()
-k.kiem_tep_css()
-k.nhom("Các phần đề yêu cầu")
-k.quy_tac_nhom(["h1", "h2"], {"font-family": DanhSachPhong("Tahoma", "sans-serif", can_co_san=False), "color": "#1b4f72"},
-               "Một quy tắc nhóm h1, h2: Tahoma, họ chung sans-serif; màu #1b4f72")
-k.quy_tac(CAP_1, {"font-weight": "700", "color": "#1b4f72"}, "Mốc giờ (mục cấp 1 của lịch): đậm 700, màu #1b4f72")
-k.quy_tac(CAP_2, {"font-weight": "400", "color": "#3d3d3d"}, "Trận đấu (mục cấp 2 của lịch): chữ thường 400, màu #3d3d3d")
-k.khong_quy_tac(("li", "ul li", "ul > li", "ul"), "font-weight", "Không đổi độ đậm của mọi danh sách (li, ul li, ul > li, ul)",
-                "Bộ chọn này đổi cả danh sách giải thưởng và lưu ý; đề yêu cầu giữ nguyên hai danh sách đó.")
+k.lien_ket_trong_trang()
+k.nhom("Tệp css/style.css")
+k.kiem_tep_css_s11()
+k.nhom("Viết lại ưu tiên điện thoại trước")
+k.uu_tien_dien_thoai_s11(it_nhat=2)
+k.co_khoi_s11("Hai khối @media: (min-width: 768px) và (min-width: 1024px)", (768, 1024))
+k.thu_tu_truy_van_s11()
+k.khoi_sau_goc_s11()
+k.nhom("Thẻ cây ở bốn bề rộng")
+for w, co_so in ((390, "100%"), (768, "48%"), (1024, "23%"), (1280, "23%")):
+    with k.be_rong(w):
+        k.co_so_s11(".plant-card", f"Ở {w} px kích thước cơ sở của thẻ cây là {co_so}", co_so, so=4)
+k.nhom("Phần đầu trang")
+with k.be_rong(390):
+    k.hop_huong_dong(".site-header", "Ở 390 px phần đầu trang xếp dọc", huong="column")
+    k.kieu_thang_s10(".site-nav ul", {"justify-content": "space-between"}, "Ở 390 px ba liên kết dàn đều hai đầu")
+    k.kiem_gap_s09(".site-nav ul", "Ở 390 px các liên kết cách nhau 0.5rem", cot="0.5rem")
+for w in (768, 1280):
+    with k.be_rong(w):
+        k.hop_linh_hoat(".site-header", f"Ở {w} px tên vườn và điều hướng ra hai mép, cùng tâm dọc",
+                        mong={"justify-content": "space-between", "align-items": "center"}, con=(".site-name", ".site-nav"), so_con=2)
+        k.hop_huong_dong(".site-header", f"Ở {w} px phần đầu trang xếp theo hàng, hết chỗ thì xuống dòng", huong="row", dong="wrap")
+        k.kiem_gap_s09(".site-nav ul", f"Ở {w} px các liên kết cách nhau 1.5rem", cot="1.5rem")
 k.ket_luan()
